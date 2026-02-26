@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Buka Puasa Bersama</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:italic,wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #7d8e7e; /* Sage Green */
+            --secondary: #f4f1ea; /* Cream */
+            --accent: #d4a373; /* Gold/Bronze */
+            --text: #4a4a4a;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--secondary);
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .card {
+            background: white;
+            width: 90%;
+            max-width: 450px;
+            padding: 40px 20px;
+            border-radius: 50px 50px 20px 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+            border: 1px solid rgba(125, 142, 126, 0.2);
+            margin: 20px;
+        }
+
+        .ornament {
+            font-family: 'Crimson Text', serif;
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-family: 'Crimson Text', serif;
+            font-size: 2.5rem;
+            margin: 10px 0;
+            color: var(--primary);
+        }
+
+        .sub-title {
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            margin-bottom: 30px;
+        }
+
+        .event-info {
+            background: var(--secondary);
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+        }
+
+        .info-item {
+            margin: 15px 0;
+        }
+
+        .info-label {
+            font-size: 0.7rem;
+            color: var(--accent);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .info-value {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .dresscode {
+            border: 2px dashed var(--primary);
+            padding: 10px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-top: 10px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .btn-maps {
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+            transition: 0.3s;
+            font-size: 0.9rem;
+            box-shadow: 0 5px 15px rgba(125, 142, 126, 0.4);
+        }
+
+        .btn-maps:hover {
+            transform: translateY(-3px);
+            background-color: var(--accent);
+        }
+
+        /* Audio Player Style */
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        .thanks {
+            margin-top: 40px;
+            font-family: 'Crimson Text', serif;
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        /* Animation */
+        .fade-in {
+            animation: fadeIn 2s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="music-control" onclick="toggleMusic()">
+        <span id="music-icon">🎵</span>
+        <audio id="backsound" loop>
+            <source src="OPICK - RAMADHAN TIBA INSTRUMENTAL VERSION  RAMADHAN INSTRUMENTAL VIOLIN.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <div class="card fade-in">
+        <div class="ornament">Ramadan Kareem</div>
+        <p class="sub-title">Undangan Buka Puasa</p>
+        
+        <h1>Iftar Gathering</h1>
+        
+        <p style="font-size: 0.9rem; padding: 0 20px;">"Menyambung silaturahmi, berbagi berkah di bulan yang suci."</p>
+
+        <div class="event-info">
+            <div class="info-item">
+                <div class="info-label">Tanggal</div>
+                <div class="info-value">Senin, 9 Maret 2025</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Waktu</div>
+                <div class="info-value">17.00 WITA - Selesai</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Lokasi</div>
+                <div class="info-value">Max One Hotel, Makassar</div>
+            </div>
+            
+            <div class="info-label" style="margin-top: 20px;">Dresscode</div>
+            <div class="dresscode">Putih & Cream</div>
+        </div>
+
+        <a href="https://maps.app.goo.gl/UWn8YigwwhKLd2pX9?g_st=com.google.maps.preview.copy" target="_blank" class="btn-maps">
+            📍 Lihat Lokasi di Maps
+        </a>
+
+        <div class="thanks">
+            See You Guyss!<br>
+            <small style="font-style: normal; font-family: 'Poppins';">skibidi toilet</small>
+        </div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('backsound');
+        const icon = document.getElementById('music-icon');
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                audio.pause();
+                icon.innerHTML = "🔇";
+            } else {
+                audio.play();
+                icon.innerHTML = "🎵";
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // Memutar musik otomatis saat interaksi pertama (kebijakan browser)
+        document.body.addEventListener('click', function() {
+            if(!isPlaying) toggleMusic();
+        }, { once: true });
+    </script>
+
+</body>
+</html>
